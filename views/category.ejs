@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+
+    <%- include('./partials/nav.ejs') %>
+   
+<% const filteredMenu = RESTAURANT.menu.filter(item => item.category === foodTypes); %>
+
+
+    <ul>
+  <% filteredMenu.forEach(item => { %>
+    <li> <%= item.name %> £<%= item.price %> </li>
+     <li> <%= item.details %> <%= item.rating %>/5 rated </li>
+  <% }) %>
+</ul>
+    
+</body>
+</html>
