@@ -9,13 +9,37 @@
 <%- include('./partials/nav') %>
   <h1>Full Menu</h1>
   <% const foodLists = RESTAURANT.menu %>
-  <ul>
-   <% foodLists.forEach((foodList) => { %>
-    <li>  <%= foodList.name %>:      £<%= foodList.price %> </li>
 
-    <li> <%= foodList.details %>     <%= foodList.rating%>/5 rated </li>
- <% }); %>
+ <h2>Mains</h2>
+<ul>
+  <% foodLists.filter(item => item.category === 'mains').forEach(item => { %>
+
+    <li><%= item.name %>: £<%= item.price %></li>
+    <li><%= item.details %> — <%= item.rating %>/5 rated</li>
+
+  <% }) %>
 </ul>
+
+<h2>Sides</h2>
+<ul>
+  <% foodLists.filter(item => item.category === 'sides').forEach(item => { %>
+
+    <li><%= item.name %>: £<%= item.price %></li>
+    <li><%= item.details %> — <%= item.rating %>/5 rated</li>
+
+  <% }) %>
+</ul>
+
+<h2>Desserts</h2>
+<ul>
+  <% foodLists.filter(item => item.category === 'desserts')git.forEach(item => { %>
+
+    <li><%= item.name %>: £<%= item.price %></li>
+    <li><%= item.details %> — <%= item.rating %>/5 rated</li>
+
+  <% }) %>
+</ul>
+
 
 </body>
 </html>

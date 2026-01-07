@@ -3,12 +3,12 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Document</title>
+    <title><%= foodTypes %></title>
 </head>
 <body>
 
     <%- include('./partials/nav.ejs') %>
-   
+   <h1>  <%= foodTypes %></h1>
 <% const filteredMenu = RESTAURANT.menu.filter(item => item.category === foodTypes); %>
 
 
